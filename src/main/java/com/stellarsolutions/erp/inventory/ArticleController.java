@@ -31,9 +31,13 @@ import jakarta.validation.Valid;
 public class ArticleController {
 
 	private final ArticleService articleService;
+	private final StockBalanceService stockBalanceService;
 
-	public ArticleController(ArticleService articleService) {
+	public ArticleController(
+			ArticleService articleService,
+			StockBalanceService stockBalanceService) {
 		this.articleService = articleService;
+		this.stockBalanceService = stockBalanceService;
 	}
 
 	@PostMapping
@@ -48,5 +52,12 @@ public class ArticleController {
 	public List<ArticleResponse> listByCompany(
 			@PathVariable("companyId") long companyId) {
 		return articleService.listByCompany(companyId);
+	}
+
+	@GetMapping("/{articleId}/stock")
+	public StockBalanceService.StockBalance getStock(
+			@PathVariable("companyId") long companyId,
+			@PathVariable("articleId") long articleId) {
+		return stockBalanceService.getBalance(companyId, articleId);
 	}
 }
