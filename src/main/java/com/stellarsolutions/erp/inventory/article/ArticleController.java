@@ -4,7 +4,7 @@
  * @owner Stellar Solutions
  * @created Nov 25, 2026
  */
-package com.stellarsolutions.erp.inventory;
+package com.stellarsolutions.erp.inventory.article;
 
 import java.util.List;
 
@@ -19,8 +19,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.stellarsolutions.erp.inventory.dto.ArticleResponse;
-import com.stellarsolutions.erp.inventory.dto.CreateArticleRequest;
+import com.stellarsolutions.erp.inventory.StockBalanceService;
+import com.stellarsolutions.erp.inventory.article.dto.ArticleResponse;
+import com.stellarsolutions.erp.inventory.article.dto.CreateArticleRequest;
 
 import jakarta.validation.Valid;
 

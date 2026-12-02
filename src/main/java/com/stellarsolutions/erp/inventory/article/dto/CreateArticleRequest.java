@@ -4,7 +4,7 @@
  * @owner Stellar Solutions
  * @created Nov 24, 2026
  */
-package com.stellarsolutions.erp.inventory.dto;
+package com.stellarsolutions.erp.inventory.article.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

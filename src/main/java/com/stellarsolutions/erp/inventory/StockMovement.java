@@ -50,12 +50,27 @@ public class StockMovement {
 
 	public static StockMovement receipt(
 			long companyId, long articleId, UUID operationId, BigDecimal quantity) {
+		return create(companyId, articleId, operationId, "RECEIPT", quantity);
+	}
+
+	public static StockMovement issue(
+			long companyId, long articleId, UUID operationId, BigDecimal quantity) {
+		if (quantity == null || quantity.signum() <= 0) {
+			throw new IllegalArgumentException("Količina izlaza mora biti veća od nule.");
+		}
+
+		return create(companyId, articleId, operationId, "ISSUE", quantity.negate());
+	}
+
+	private static StockMovement create(
+			long companyId, long articleId, UUID operationId,
+			String movementType, BigDecimal quantityDelta) {
 		StockMovement movement = new StockMovement();
 		movement.companyId = companyId;
 		movement.articleId = articleId;
 		movement.operationId = operationId;
-		movement.movementType = "RECEIPT";
-		movement.quantityDelta = quantity;
+		movement.movementType = movementType;
+		movement.quantityDelta = quantityDelta;
 		movement.recordedAt = OffsetDateTime.now(ZoneOffset.UTC);
 		return movement;
 	}

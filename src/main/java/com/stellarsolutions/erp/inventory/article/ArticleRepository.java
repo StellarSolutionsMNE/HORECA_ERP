@@ -4,7 +4,7 @@
  * @owner Stellar Solutions
  * @created Nov 24, 2026
  */
-package com.stellarsolutions.erp.inventory;
+package com.stellarsolutions.erp.inventory.article;
 
 import java.util.List;
 

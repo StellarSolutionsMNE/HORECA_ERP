@@ -17,6 +17,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.stellarsolutions.erp.company.Company;
 import com.stellarsolutions.erp.company.CompanyRepository;
+import com.stellarsolutions.erp.inventory.article.Article;
+import com.stellarsolutions.erp.inventory.article.ArticleRepository;
 import com.stellarsolutions.erp.inventory.dto.ReceiveStockRequest;
 import com.stellarsolutions.erp.inventory.dto.StockReceiptResponse;
 
