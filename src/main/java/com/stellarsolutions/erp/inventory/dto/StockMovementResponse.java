@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.stellarsolutions.erp.inventory.StockMovement;
 
 public record StockMovementResponse(
@@ -19,7 +20,8 @@ public record StockMovementResponse(
 		UUID operationId,
 		String movementType,
 		BigDecimal quantityDelta,
-		OffsetDateTime recordedAt
+		OffsetDateTime recordedAt,
+		@JsonInclude(JsonInclude.Include.NON_NULL) String adjustmentReason
 ) {
 
 	public static StockMovementResponse from(StockMovement movement) {
@@ -30,6 +32,7 @@ public record StockMovementResponse(
 				movement.getOperationId(),
 				movement.getMovementType(),
 				movement.getQuantityDelta(),
-				movement.getRecordedAt());
+				movement.getRecordedAt(),
+				movement.getAdjustmentReason());
 	}
 }
