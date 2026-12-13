@@ -30,6 +30,7 @@ public class LocalAuthenticationConfig {
 	private static final String CURRENT_MEMBERSHIP_PATH = "/api/companies/{companyId}/membership/me";
 	private static final String ARTICLES_PATH = "/api/companies/{companyId}/articles";
 	private static final String ARTICLE_STOCK_PATH = ARTICLES_PATH + "/{articleId}/stock";
+	private static final String STOCK_RECEIPT_PATH = "/api/companies/{companyId}/stock-receipts/{operationId}";
 
 	@Bean
 	public SecurityFilterChain localAuthenticationFilterChain(
@@ -41,20 +42,21 @@ public class LocalAuthenticationConfig {
 		provider.setPasswordEncoder(passwordEncoder);
 
 		String[] articleReadPaths = { ARTICLES_PATH, ARTICLE_STOCK_PATH };
+		String[] inventoryWritePaths = { ARTICLES_PATH, STOCK_RECEIPT_PATH };
 
 		return http
 				.securityMatchers(matchers -> matchers
 						.requestMatchers(CURRENT_USER_PATH, CURRENT_MEMBERSHIP_PATH)
 						.requestMatchers(HttpMethod.GET, articleReadPaths)
 						.requestMatchers(HttpMethod.HEAD, articleReadPaths)
-						.requestMatchers(HttpMethod.POST, ARTICLES_PATH))
+						.requestMatchers(HttpMethod.POST, inventoryWritePaths))
 				.authenticationManager(new ProviderManager(provider))
 				.authorizeHttpRequests(requests -> requests
 						.requestMatchers(HttpMethod.GET, CURRENT_USER_PATH, CURRENT_MEMBERSHIP_PATH)
 						.authenticated()
 						.requestMatchers(HttpMethod.GET, articleReadPaths).authenticated()
 						.requestMatchers(HttpMethod.HEAD, articleReadPaths).authenticated()
-						.requestMatchers(HttpMethod.POST, ARTICLES_PATH).authenticated()
+						.requestMatchers(HttpMethod.POST, inventoryWritePaths).authenticated()
 						.anyRequest().denyAll())
 				.csrf(csrf -> csrf.spa())
 				.sessionManagement(session -> session
