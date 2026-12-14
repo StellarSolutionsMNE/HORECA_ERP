@@ -31,6 +31,8 @@ public class LocalAuthenticationConfig {
 	private static final String ARTICLES_PATH = "/api/companies/{companyId}/articles";
 	private static final String ARTICLE_STOCK_PATH = ARTICLES_PATH + "/{articleId}/stock";
 	private static final String STOCK_RECEIPT_PATH = "/api/companies/{companyId}/stock-receipts/{operationId}";
+	private static final String STOCK_ISSUE_PATH = "/api/companies/{companyId}/stock-issues/{operationId}";
+	private static final String STOCK_ADJUSTMENT_PATH = "/api/companies/{companyId}/stock-adjustments/{operationId}";
 
 	@Bean
 	public SecurityFilterChain localAuthenticationFilterChain(
@@ -42,7 +44,12 @@ public class LocalAuthenticationConfig {
 		provider.setPasswordEncoder(passwordEncoder);
 
 		String[] articleReadPaths = { ARTICLES_PATH, ARTICLE_STOCK_PATH };
-		String[] inventoryWritePaths = { ARTICLES_PATH, STOCK_RECEIPT_PATH };
+		String[] inventoryWritePaths = {
+				ARTICLES_PATH,
+				STOCK_RECEIPT_PATH,
+				STOCK_ISSUE_PATH,
+				STOCK_ADJUSTMENT_PATH
+		};
 
 		return http
 				.securityMatchers(matchers -> matchers
