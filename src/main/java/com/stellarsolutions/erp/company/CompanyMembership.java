@@ -101,6 +101,12 @@ public class CompanyMembership {
 		updatedAt = now;
 	}
 
+	@PrePersist
+	void updateAccess(Role role, boolean active) {
+		this.role = role;
+		this.active = active;
+	}
+
 	@PreUpdate
 	private void beforeUpdate() {
 		updatedAt = OffsetDateTime.now();

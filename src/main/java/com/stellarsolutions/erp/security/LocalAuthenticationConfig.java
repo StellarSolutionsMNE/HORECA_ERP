@@ -33,6 +33,8 @@ public class LocalAuthenticationConfig {
 	private static final String STOCK_RECEIPT_PATH = "/api/companies/{companyId}/stock-receipts/{operationId}";
 	private static final String STOCK_ISSUE_PATH = "/api/companies/{companyId}/stock-issues/{operationId}";
 	private static final String STOCK_ADJUSTMENT_PATH = "/api/companies/{companyId}/stock-adjustments/{operationId}";
+	private static final String MEMBERSHIPS_PATH = "/api/companies/{companyId}/memberships";
+	private static final String MEMBERSHIP_PATH = MEMBERSHIPS_PATH + "/{membershipId}";
 
 	@Bean
 	public SecurityFilterChain localAuthenticationFilterChain(
