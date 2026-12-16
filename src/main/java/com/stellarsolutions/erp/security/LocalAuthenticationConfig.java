@@ -30,6 +30,8 @@ public class LocalAuthenticationConfig {
 	private static final String CURRENT_MEMBERSHIP_PATH = "/api/companies/{companyId}/membership/me";
 	private static final String ARTICLES_PATH = "/api/companies/{companyId}/articles";
 	private static final String ARTICLE_STOCK_PATH = ARTICLES_PATH + "/{articleId}/stock";
+	private static final String STOCK_OVERVIEW_PATH = "/api/companies/{companyId}/stock-balances";
+	private static final String STOCK_MOVEMENT_HISTORY_PATH = ARTICLES_PATH + "/{articleId}/stock-movements";
 	private static final String STOCK_RECEIPT_PATH = "/api/companies/{companyId}/stock-receipts/{operationId}";
 	private static final String STOCK_ISSUE_PATH = "/api/companies/{companyId}/stock-issues/{operationId}";
 	private static final String STOCK_ADJUSTMENT_PATH = "/api/companies/{companyId}/stock-adjustments/{operationId}";
@@ -45,7 +47,13 @@ public class LocalAuthenticationConfig {
 		DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
 		provider.setPasswordEncoder(passwordEncoder);
 
-		String[] articleReadPaths = { ARTICLES_PATH, ARTICLE_STOCK_PATH };
+		String[] inventoryReadPaths = {
+				ARTICLES_PATH,
+				ARTICLE_STOCK_PATH,
+				STOCK_OVERVIEW_PATH,
+				STOCK_MOVEMENT_HISTORY_PATH
+		};
+
 		String[] inventoryWritePaths = {
 				ARTICLES_PATH,
 				STOCK_RECEIPT_PATH,
@@ -55,16 +63,19 @@ public class LocalAuthenticationConfig {
 
 		return http
 				.securityMatchers(matchers -> matchers
-						.requestMatchers(CURRENT_USER_PATH, CURRENT_MEMBERSHIP_PATH)
-						.requestMatchers(HttpMethod.GET, articleReadPaths)
-						.requestMatchers(HttpMethod.HEAD, articleReadPaths)
+						.requestMatchers(CURRENT_USER_PATH, CURRENT_MEMBERSHIP_PATH, MEMBERSHIPS_PATH, MEMBERSHIP_PATH)
+						.requestMatchers(HttpMethod.GET, inventoryReadPaths)
+						.requestMatchers(HttpMethod.HEAD, inventoryReadPaths)
 						.requestMatchers(HttpMethod.POST, inventoryWritePaths))
 				.authenticationManager(new ProviderManager(provider))
 				.authorizeHttpRequests(requests -> requests
-						.requestMatchers(HttpMethod.GET, CURRENT_USER_PATH, CURRENT_MEMBERSHIP_PATH)
+						.requestMatchers(HttpMethod.GET, CURRENT_USER_PATH, CURRENT_MEMBERSHIP_PATH, MEMBERSHIPS_PATH)
 						.authenticated()
-						.requestMatchers(HttpMethod.GET, articleReadPaths).authenticated()
-						.requestMatchers(HttpMethod.HEAD, articleReadPaths).authenticated()
+						.requestMatchers(HttpMethod.HEAD, MEMBERSHIPS_PATH).authenticated()
+						.requestMatchers(HttpMethod.POST, MEMBERSHIPS_PATH).authenticated()
+						.requestMatchers(HttpMethod.PUT, MEMBERSHIP_PATH).authenticated()
+						.requestMatchers(HttpMethod.GET, inventoryReadPaths).authenticated()
+						.requestMatchers(HttpMethod.HEAD, inventoryReadPaths).authenticated()
 						.requestMatchers(HttpMethod.POST, inventoryWritePaths).authenticated()
 						.anyRequest().denyAll())
 				.csrf(csrf -> csrf.spa())
