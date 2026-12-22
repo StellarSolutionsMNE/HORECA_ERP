@@ -101,11 +101,17 @@ public class StockReceiptService {
 	}
 
 	private StockReceiptResponse responseForRepeat(
-			StockMovement existing, ReceiveStockRequest request) {
-		if (!existing.getArticleId().equals(request.articleId())
-				|| existing.getQuantityDelta().compareTo(request.quantity()) != 0) {
+			StockMovement existing,
+			ReceiveStockRequest request) {
+
+		if (!"RECEIPT".equals(existing.getMovementType())
+				|| !existing.getArticleId().equals(request.articleId())
+				|| existing.getQuantityDelta()
+						.compareTo(request.quantity()) != 0) {
+
 			throw new ResponseStatusException(
-					HttpStatus.CONFLICT, "Ovaj ID operacije već pripada drugom prijemu.");
+					HttpStatus.CONFLICT,
+					"ID operacije je već iskorišćen za drugi zahtjev.");
 		}
 
 		return StockReceiptResponse.from(existing);
