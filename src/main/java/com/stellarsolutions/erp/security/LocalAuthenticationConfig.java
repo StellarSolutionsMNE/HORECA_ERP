@@ -29,6 +29,7 @@ public class LocalAuthenticationConfig {
 	private static final String CURRENT_USER_PATH = "/api/auth/me";
 	private static final String CURRENT_MEMBERSHIP_PATH = "/api/companies/{companyId}/membership/me";
 	private static final String ARTICLES_PATH = "/api/companies/{companyId}/articles";
+	private static final String WAREHOUSES_PATH = "/api/companies/{companyId}/warehouses";
 	private static final String ARTICLE_STOCK_PATH = ARTICLES_PATH + "/{articleId}/stock";
 	private static final String STOCK_OVERVIEW_PATH = "/api/companies/{companyId}/stock-balances";
 	private static final String STOCK_MOVEMENT_HISTORY_PATH = ARTICLES_PATH + "/{articleId}/stock-movements";
@@ -49,6 +50,7 @@ public class LocalAuthenticationConfig {
 
 		String[] inventoryReadPaths = {
 				ARTICLES_PATH,
+				WAREHOUSES_PATH,
 				ARTICLE_STOCK_PATH,
 				STOCK_OVERVIEW_PATH,
 				STOCK_MOVEMENT_HISTORY_PATH
@@ -56,6 +58,7 @@ public class LocalAuthenticationConfig {
 
 		String[] inventoryWritePaths = {
 				ARTICLES_PATH,
+				WAREHOUSES_PATH,
 				STOCK_RECEIPT_PATH,
 				STOCK_ISSUE_PATH,
 				STOCK_ADJUSTMENT_PATH
